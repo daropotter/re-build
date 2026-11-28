@@ -5,6 +5,13 @@ import (
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 )
 
+// Input is the movement intent for one tick, each value in -1..1.
+// It is plain data, so Player.Step can use it without knowing about the keyboard.
+type Input struct {
+	Forward float64 // +1 forward, -1 backward
+	Turn    float64 // +1 turns right, -1 turns left
+}
+
 // ReadInput translates the keyboard into movement intent. Arrow keys and
 // WASD both work.
 func ReadInput() Input {

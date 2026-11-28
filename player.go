@@ -9,12 +9,6 @@ type Player struct {
 	Angle float64 // radians, 0 points right, positive turns clockwise on screen
 }
 
-// Input is the movement intent for one tick, each value in -1..1.
-type Input struct {
-	Forward float64 // +1 forward, -1 backward
-	Turn    float64 // +1 turns right, -1 turns left
-}
-
 const (
 	moveSpeed = 1.5          // framebuffer pixels per tick
 	turnSpeed = math.Pi / 60 // radians per tick

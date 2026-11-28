@@ -1,4 +1,4 @@
-module rebuild
+module github.com/daropotter/re-build
 
 go 1.25.0
 
