@@ -18,11 +18,16 @@ const (
 type Game struct {
 	fb     *Framebuffer
 	image  *ebiten.Image
+	world  *Map
 	player *Player
 	sound  *Sound
 }
 
 func newGame() (*Game, error) {
+	world, err := ParseMap(demoRows)
+	if err != nil {
+		return nil, err
+	}
 	sound, err := NewSound()
 	if err != nil {
 		return nil, err
@@ -30,7 +35,8 @@ func newGame() (*Game, error) {
 	return &Game{
 		fb:     NewFramebuffer(screenW, screenH),
 		image:  ebiten.NewImage(screenW, screenH),
-		player: &Player{X: screenW / 2, Y: screenH / 2},
+		world:  world,
+		player: &Player{X: world.SpawnX, Y: world.SpawnY},
 		sound:  sound,
 	}, nil
 }
@@ -49,7 +55,7 @@ func (g *Game) Update() error {
 
 // Draw renders the frame and copies the framebuffer to the window.
 func (g *Game) Draw(screen *ebiten.Image) {
-	Render(g.fb, g.player)
+	Render(g.fb, g.world, g.player)
 	g.image.WritePixels(g.fb.Pix)
 	screen.DrawImage(g.image, nil)
 }

@@ -1,36 +1,15 @@
 package main
 
-import "math"
-
 // Placeholder rendering. Nothing here is the real engine yet: it only proves
 // that the framebuffer reaches the screen. The real pieces are marked TODO.
 
 // Render draws one frame into fb.
-func Render(fb *Framebuffer, p *Player) {
+func Render(fb *Framebuffer, m *Map, p *Player) {
 	drawSky(fb)
 	drawFloor(fb)
-	drawPlayerMarker(fb, p)
+	drawMinimap(fb, m, p, 4, 4)
 
 	// TODO(you): cast one ray per screen column (DDA) and draw wall slices.
-}
-
-// drawPlayerMarker draws a red dot for the player and a short line showing
-// the facing direction. It is a debug aid, not part of the final view.
-func drawPlayerMarker(fb *Framebuffer, p *Player) {
-	red := Color{R: 255, G: 40, B: 40}
-	px, py := int(p.X), int(p.Y)
-	for dy := -1; dy <= 1; dy++ {
-		for dx := -1; dx <= 1; dx++ {
-			fb.Set(px+dx, py+dy, red)
-		}
-	}
-	for step := 2; step <= 8; step++ {
-		fb.Set(
-			int(p.X+math.Cos(p.Angle)*float64(step)),
-			int(p.Y+math.Sin(p.Angle)*float64(step)),
-			red,
-		)
-	}
 }
 
 // drawSky fills the top half with a vertical gradient as a placeholder.
