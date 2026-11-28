@@ -19,14 +19,20 @@ type Game struct {
 	fb     *Framebuffer
 	image  *ebiten.Image
 	player *Player
+	sound  *Sound
 }
 
-func newGame() *Game {
+func newGame() (*Game, error) {
+	sound, err := NewSound()
+	if err != nil {
+		return nil, err
+	}
 	return &Game{
 		fb:     NewFramebuffer(screenW, screenH),
 		image:  ebiten.NewImage(screenW, screenH),
 		player: &Player{X: screenW / 2, Y: screenH / 2},
-	}
+		sound:  sound,
+	}, nil
 }
 
 // Update runs once per tick (60 times a second by default).
@@ -35,6 +41,9 @@ func (g *Game) Update() error {
 		return ebiten.Termination
 	}
 	g.player.Step(ReadInput())
+	if firePressed() {
+		g.sound.PlayBlip()
+	}
 	return nil
 }
 
@@ -54,7 +63,11 @@ func main() {
 	ebiten.SetWindowSize(screenW*scale, screenH*scale)
 	ebiten.SetWindowTitle("re-build")
 
-	if err := ebiten.RunGame(newGame()); err != nil {
+	game, err := newGame()
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := ebiten.RunGame(game); err != nil {
 		log.Fatal(err)
 	}
 }

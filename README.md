@@ -14,6 +14,14 @@ Duke Nukem 3D. Built step by step, one commit per step, as a learning project.
 go run .
 ```
 
+## Controls
+
+| Key            | Action                  |
+| -------------- | ----------------------- |
+| Arrow keys / WASD | Move and turn        |
+| Space          | Play a placeholder sound |
+| Escape         | Quit                    |
+
 ## Progress
 
 Every commit is a self-contained step. Read the log to follow the build:

@@ -1,6 +1,9 @@
 package main
 
-import "github.com/hajimehoshi/ebiten/v2"
+import (
+	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/inpututil"
+)
 
 // ReadInput translates the keyboard into movement intent. Arrow keys and
 // WASD both work.
@@ -19,6 +22,12 @@ func ReadInput() Input {
 		in.Turn--
 	}
 	return in
+}
+
+// firePressed reports whether Space was pressed in this tick only, so holding
+// the key does not retrigger the sound every frame.
+func firePressed() bool {
+	return inpututil.IsKeyJustPressed(ebiten.KeySpace)
 }
 
 // quitRequested reports whether the player asked to close the game.
