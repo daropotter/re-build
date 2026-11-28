@@ -16,25 +16,31 @@ const (
 
 // Game holds the state Ebitengine calls into every frame.
 type Game struct {
-	fb    *Framebuffer
-	image *ebiten.Image
+	fb     *Framebuffer
+	image  *ebiten.Image
+	player *Player
 }
 
 func newGame() *Game {
 	return &Game{
-		fb:    NewFramebuffer(screenW, screenH),
-		image: ebiten.NewImage(screenW, screenH),
+		fb:     NewFramebuffer(screenW, screenH),
+		image:  ebiten.NewImage(screenW, screenH),
+		player: &Player{X: screenW / 2, Y: screenH / 2},
 	}
 }
 
-// Update runs game logic at a fixed rate. Empty for now.
+// Update runs once per tick (60 times a second by default).
 func (g *Game) Update() error {
+	if quitRequested() {
+		return ebiten.Termination
+	}
+	g.player.Step(ReadInput())
 	return nil
 }
 
 // Draw renders the frame and copies the framebuffer to the window.
 func (g *Game) Draw(screen *ebiten.Image) {
-	Render(g.fb)
+	Render(g.fb, g.player)
 	g.image.WritePixels(g.fb.Pix)
 	screen.DrawImage(g.image, nil)
 }

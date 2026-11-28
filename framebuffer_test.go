@@ -33,7 +33,7 @@ func TestFramebufferSetOutOfBoundsIsIgnored(t *testing.T) {
 
 func TestRenderFillsSkyAndFloor(t *testing.T) {
 	fb := NewFramebuffer(320, 200)
-	Render(fb)
+	Render(fb, &Player{X: 160, Y: 100})
 
 	// Every pixel must be written: alpha is 255 everywhere.
 	for i := 3; i < len(fb.Pix); i += 4 {

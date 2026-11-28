@@ -1,0 +1,27 @@
+package main
+
+import "github.com/hajimehoshi/ebiten/v2"
+
+// ReadInput translates the keyboard into movement intent. Arrow keys and
+// WASD both work.
+func ReadInput() Input {
+	var in Input
+	if ebiten.IsKeyPressed(ebiten.KeyUp) || ebiten.IsKeyPressed(ebiten.KeyW) {
+		in.Forward++
+	}
+	if ebiten.IsKeyPressed(ebiten.KeyDown) || ebiten.IsKeyPressed(ebiten.KeyS) {
+		in.Forward--
+	}
+	if ebiten.IsKeyPressed(ebiten.KeyRight) || ebiten.IsKeyPressed(ebiten.KeyD) {
+		in.Turn++
+	}
+	if ebiten.IsKeyPressed(ebiten.KeyLeft) || ebiten.IsKeyPressed(ebiten.KeyA) {
+		in.Turn--
+	}
+	return in
+}
+
+// quitRequested reports whether the player asked to close the game.
+func quitRequested() bool {
+	return ebiten.IsKeyPressed(ebiten.KeyEscape)
+}
