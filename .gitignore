@@ -1,0 +1,9 @@
+# Binaries
+rebuild
+*.exe
+*.test
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
