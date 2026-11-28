@@ -55,23 +55,28 @@ func TestStepTurnChangesAngleWithoutMoving(t *testing.T) {
 	}
 }
 
+// nearWall is a position just short of the wall at x=4, close enough that
+// one step would cross into it. Derived from moveSpeed so tuning it does not
+// break the tests.
+var nearWall = 4 - moveSpeed/2
+
 func TestStepStopsAtWall(t *testing.T) {
 	m := mustParse(t, collisionRows)
-	p := &Player{X: 3.97, Y: 1.5, Angle: 0} // next step would enter the wall at x=4
+	p := &Player{X: nearWall, Y: 1.5, Angle: 0}
 	p.Step(Input{Forward: 1}, m)
 
-	if p.X != 3.97 {
-		t.Fatalf("player walked into the wall: X = %.3f, want 3.970", p.X)
+	if p.X != nearWall {
+		t.Fatalf("player walked into the wall: X = %.3f, want %.3f", p.X, nearWall)
 	}
 }
 
 func TestStepSlidesAlongWall(t *testing.T) {
 	m := mustParse(t, collisionRows)
 	// Moving diagonally down-right into the wall: X is blocked, Y is free.
-	p := &Player{X: 3.97, Y: 1.5, Angle: math.Pi / 4}
+	p := &Player{X: nearWall, Y: 1.5, Angle: math.Pi / 4}
 	p.Step(Input{Forward: 1}, m)
 
-	if p.X != 3.97 {
+	if p.X != nearWall {
 		t.Fatalf("X changed into the wall: %.3f", p.X)
 	}
 	if p.Y <= 1.5 {
