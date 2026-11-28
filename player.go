@@ -20,8 +20,16 @@ const (
 // TODO(you): stop the player from walking into walls. Check the tile you
 // would move into with Map.IsWall before moving, and handle each axis
 // separately so the player can slide along a wall.
-func (p *Player) Step(in Input) {
+func (p *Player) Step(in Input, world *Map) {
 	p.Angle += in.Turn * turnSpeed
+	xp := p.X
 	p.X += math.Cos(p.Angle) * in.Forward * moveSpeed
+	if world.IsWall(int(p.X), int(p.Y)) {
+		p.X = xp
+	}
+	yp := p.Y
 	p.Y += math.Sin(p.Angle) * in.Forward * moveSpeed
+	if world.IsWall(int(p.X), int(p.Y)) {
+		p.Y = yp
+	}
 }

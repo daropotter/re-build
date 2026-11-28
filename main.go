@@ -46,7 +46,7 @@ func (g *Game) Update() error {
 	if quitRequested() {
 		return ebiten.Termination
 	}
-	g.player.Step(ReadInput())
+	g.player.Step(ReadInput(), g.world)
 	if firePressed() {
 		g.sound.PlayBlip()
 	}
