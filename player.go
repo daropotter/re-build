@@ -24,11 +24,13 @@ func (p *Player) Step(in Input, world *Map) {
 	p.Angle += in.Turn * turnSpeed
 	xp := p.X
 	p.X += math.Cos(p.Angle) * in.Forward * moveSpeed
+	p.X += -math.Sin(p.Angle) * in.Strafe * moveSpeed
 	if world.IsWall(int(p.X), int(p.Y)) {
 		p.X = xp
 	}
 	yp := p.Y
 	p.Y += math.Sin(p.Angle) * in.Forward * moveSpeed
+	p.Y += math.Cos(p.Angle) * in.Strafe * moveSpeed
 	if world.IsWall(int(p.X), int(p.Y)) {
 		p.Y = yp
 	}

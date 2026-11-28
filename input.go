@@ -10,6 +10,7 @@ import (
 type Input struct {
 	Forward float64 // +1 forward, -1 backward
 	Turn    float64 // +1 turns right, -1 turns left
+	Strafe  float64 // +1 strafe right, -1 strafe left
 }
 
 // ReadInput translates the keyboard into movement intent. Arrow keys and
@@ -27,6 +28,12 @@ func ReadInput() Input {
 	}
 	if ebiten.IsKeyPressed(ebiten.KeyLeft) || ebiten.IsKeyPressed(ebiten.KeyA) {
 		in.Turn--
+	}
+	if ebiten.IsKeyPressed(ebiten.KeyE) {
+		in.Strafe++
+	}
+	if ebiten.IsKeyPressed(ebiten.KeyQ) {
+		in.Strafe--
 	}
 	return in
 }

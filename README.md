@@ -19,6 +19,7 @@ go run .
 | Key            | Action                  |
 | -------------- | ----------------------- |
 | Arrow keys / WASD | Move and turn        |
+| Q / E          | Strafe left / right     |
 | Space          | Play a placeholder sound |
 | Escape         | Quit                    |
 
