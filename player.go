@@ -10,8 +10,8 @@ type Player struct {
 }
 
 const (
-	moveSpeed = 0.05         // tiles per tick
-	turnSpeed = math.Pi / 60 // radians per tick
+	moveSpeed = 0.02          // tiles per tick
+	turnSpeed = math.Pi / 180 // radians per tick
 )
 
 // Step applies one tick of input to the player. It is pure logic, so it can
