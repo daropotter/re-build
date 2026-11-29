@@ -58,6 +58,7 @@ func (g *Game) Draw(screen *ebiten.Image) {
 	Render(g.fb, g.world, g.player)
 	g.image.WritePixels(g.fb.Pix)
 	screen.DrawImage(g.image, nil)
+	drawDebugOverlay(screen, g.player)
 }
 
 // Layout tells Ebitengine the logical size of the game area.
