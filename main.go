@@ -24,6 +24,9 @@ type Game struct {
 }
 
 func newGame() (*Game, error) {
+	if err := loadTextures(); err != nil {
+		return nil, err
+	}
 	world, err := ParseMap(demoRows)
 	if err != nil {
 		return nil, err

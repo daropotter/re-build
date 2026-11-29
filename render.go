@@ -73,19 +73,23 @@ func drawWalls(fb *Framebuffer, m *Map, p *Player) {
 			}
 		}
 
-		texX := int(frac * 1024)
-		col := RightArrowTexture.GetColumn(texX % 16)
+		// 4 texture repeats across one block; the column index wraps at the
+		// texture width.
+		texX := int(frac*4*float64(WallTexture.W)) % WallTexture.W
+		col := WallTexture.GetColumn(texX)
 
 		// Correct the fisheye effect: measure distance along the view
 		// direction, not along each ray.
 		rayLength *= math.Cos(angle - p.Angle)
-		wallHeight := 100. / rayLength
+		wallHeight := 120. / rayLength
 		for y := 0; y < int(wallHeight); y++ {
-			px := col[y*256/int(wallHeight)%16]
+			// One texture repeat up the wall: texY spans the full height.
+			texY := y * WallTexture.H / int(wallHeight)
+			px := col[texY]
 			fb.Set(x, fb.H/2+y-int(wallHeight/2), Color{
-				R: uint8(math.Max(0, math.Min(255, float64(px.R)*wallHeight/100))),
-				G: uint8(math.Max(0, math.Min(255, float64(px.G)*wallHeight/100))),
-				B: uint8(math.Max(0, math.Min(255, float64(px.B)*wallHeight/100))),
+				R: uint8(math.Max(0, math.Min(255, float64(px.R)*wallHeight/120))),
+				G: uint8(math.Max(0, math.Min(255, float64(px.G)*wallHeight/120))),
+				B: uint8(math.Max(0, math.Min(255, float64(px.B)*wallHeight/120))),
 			})
 		}
 	}

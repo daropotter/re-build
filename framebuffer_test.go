@@ -32,6 +32,9 @@ func TestFramebufferSetOutOfBoundsIsIgnored(t *testing.T) {
 }
 
 func TestRenderFillsSkyAndFloor(t *testing.T) {
+	if err := loadTextures(); err != nil {
+		t.Fatal(err)
+	}
 	fb := NewFramebuffer(320, 200)
 	m, err := ParseMap(demoRows)
 	if err != nil {
