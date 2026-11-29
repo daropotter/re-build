@@ -46,20 +46,37 @@ func drawWalls(fb *Framebuffer, m *Map, p *Player) {
 	for x := 0; x < fb.W; x++ {
 		angle := p.Angle + fov/2*(float64(x)-float64(fb.W)/2)/float64(fb.W)
 		rayLength := 0.
+		hWall := true
+		var rayX, rayY float64
 		for rayLength < 100 {
-			rayX := p.X + rayLength*math.Cos(angle)
-			rayY := p.Y + rayLength*math.Sin(angle)
+			rayX = p.X + rayLength*math.Cos(angle)
+			rayY = p.Y + rayLength*math.Sin(angle)
 			if m.IsWall(int(rayX), int(rayY)) {
+				// The face lies along X if the ray crossed a row boundary
+				// on its last step; compare with the position one step back.
+				prevY := rayY - 0.01*math.Sin(angle)
+				hWall = int(prevY) != int(rayY)
 				break
 			}
 			rayLength += 0.01
 		}
+		texX := int((rayY - math.Floor(rayY)) * 1024)
+		if hWall {
+			texX = int((rayX - math.Floor(rayX)) * 1024)
+		}
+		col := BrickTexture.GetColumn(texX % 16)
+
 		// Correct the fisheye effect: measure distance along the view
 		// direction, not along each ray.
 		rayLength *= math.Cos(angle - p.Angle)
 		wallHeight := 100. / rayLength
 		for y := 0; y < int(wallHeight); y++ {
-			fb.Set(x, fb.H/2+y-int(wallHeight/2), Color{R: uint8(math.Max(0, math.Min(255, 255.*wallHeight/100))), G: 0, B: 0})
+			px := col[y*256/int(wallHeight)%16]
+			fb.Set(x, fb.H/2+y-int(wallHeight/2), Color{
+				R: uint8(math.Max(0, math.Min(255, float64(px.R)*wallHeight/100))),
+				G: uint8(math.Max(0, math.Min(255, float64(px.G)*wallHeight/100))),
+				B: uint8(math.Max(0, math.Min(255, float64(px.B)*wallHeight/100))),
+			})
 		}
 	}
 }
