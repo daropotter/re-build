@@ -2,13 +2,17 @@ package main
 
 import "math"
 
+// wh = wall height, in pixels.
+const wh = 120
+const fov = math.Pi / 3
+
 // Placeholder rendering. Nothing here is the real engine yet: it only proves
 // that the framebuffer reaches the screen. The real pieces are marked TODO.
 
 // Render draws one frame into fb.
 func Render(fb *Framebuffer, m *Map, p *Player) {
 	drawSky(fb)
-	drawFloor(fb)
+	drawFloor(fb, p)
 	drawWalls(fb, m, p)
 	drawMinimap(fb, m, p, 4, 4)
 }
@@ -25,26 +29,35 @@ func drawSky(fb *Framebuffer) {
 	}
 }
 
-// drawFloor draws a flat checkerboard in the bottom half as a placeholder
-// for textures. It is not perspective-correct yet.
-func drawFloor(fb *Framebuffer) {
-	const cell = 16
-	horizon := fb.H / 2
-	for y := horizon; y < fb.H; y++ {
-		for x := 0; x < fb.W; x++ {
-			c := Color{R: 90, G: 70, B: 50}
-			if ((x/cell)+(y/cell))%2 == 0 {
-				c = Color{R: 140, G: 110, B: 80}
-			}
-			fb.Set(x, y, c)
+func columnAngle(x, w int, p *Player) float64 {
+	return p.Angle + math.Atan((float64(x)-float64(w)/2)/(float64(w)/2)*math.Tan(fov/2))
+}
+
+func drawFloor(fb *Framebuffer, p *Player) {
+	repeats := 1.0
+	for x := 0; x < fb.W; x++ {
+		angle := columnAngle(x, fb.W, p)
+		for y := fb.H/2 + 1; y < fb.H; y++ {
+			d := float64(wh) / 2. / (float64(y) - float64(fb.H)/2.)
+			hitX := p.X + d/math.Cos(angle-p.Angle)*math.Cos(angle)
+			hitY := p.Y + d/math.Cos(angle-p.Angle)*math.Sin(angle)
+			fracX := (hitX - math.Floor(hitX))
+			fracY := (hitY - math.Floor(hitY))
+			texU := int(fracX*repeats*float64(FloorTexture.W)) % FloorTexture.W
+			texV := int(fracY*repeats*float64(FloorTexture.H)) % FloorTexture.H
+			px := FloorTexture.GetPixel(texU, texV)
+			fb.Set(x, y, Color{
+				R: uint8(math.Max(0, math.Min(255, float64(px.R)/d))),
+				G: uint8(math.Max(0, math.Min(255, float64(px.G)/d))),
+				B: uint8(math.Max(0, math.Min(255, float64(px.B)/d))),
+			})
 		}
 	}
 }
 
 func drawWalls(fb *Framebuffer, m *Map, p *Player) {
-	fov := math.Pi / 3
 	for x := 0; x < fb.W; x++ {
-		angle := p.Angle + fov/2*(float64(x)-float64(fb.W)/2)/float64(fb.W)
+		angle := columnAngle(x, fb.W, p)
 		rayLength := 0.
 		hWall := true
 		var rayX, rayY float64
@@ -81,15 +94,15 @@ func drawWalls(fb *Framebuffer, m *Map, p *Player) {
 		// Correct the fisheye effect: measure distance along the view
 		// direction, not along each ray.
 		rayLength *= math.Cos(angle - p.Angle)
-		wallHeight := 120. / rayLength
+		wallHeight := float64(wh) / rayLength
 		for y := 0; y < int(wallHeight); y++ {
 			// One texture repeat up the wall: texY spans the full height.
 			texY := y * WallTexture.H / int(wallHeight)
 			px := col[texY]
 			fb.Set(x, fb.H/2+y-int(wallHeight/2), Color{
-				R: uint8(math.Max(0, math.Min(255, float64(px.R)*wallHeight/120))),
-				G: uint8(math.Max(0, math.Min(255, float64(px.G)*wallHeight/120))),
-				B: uint8(math.Max(0, math.Min(255, float64(px.B)*wallHeight/120))),
+				R: uint8(math.Max(0, math.Min(255, float64(px.R)*wallHeight/wh))),
+				G: uint8(math.Max(0, math.Min(255, float64(px.G)*wallHeight/wh))),
+				B: uint8(math.Max(0, math.Min(255, float64(px.B)*wallHeight/wh))),
 			})
 		}
 	}
