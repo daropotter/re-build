@@ -60,11 +60,21 @@ func drawWalls(fb *Framebuffer, m *Map, p *Player) {
 			}
 			rayLength += 0.01
 		}
-		texX := int((rayY - math.Floor(rayY)) * 1024)
+		var frac float64
 		if hWall {
-			texX = int((rayX - math.Floor(rayX)) * 1024)
+			frac = rayX - math.Floor(rayX)
+			if math.Sin(angle) > 0 {
+				frac = 1 - frac
+			}
+		} else {
+			frac = rayY - math.Floor(rayY)
+			if math.Cos(angle) < 0 {
+				frac = 1 - frac
+			}
 		}
-		col := BrickTexture.GetColumn(texX % 16)
+
+		texX := int(frac * 1024)
+		col := RightArrowTexture.GetColumn(texX % 16)
 
 		// Correct the fisheye effect: measure distance along the view
 		// direction, not along each ray.

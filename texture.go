@@ -49,3 +49,22 @@ var BrickTexture = Texture{W: 16, H: 16, Data: []Color{
 	LRed, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
 	LRed, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
 }}
+
+var RightArrowTexture = Texture{W: 16, H: 16, Data: []Color{
+	Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, LRed, Red, Red, LRed, Red, Red, LRed, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, LRed, Red, LRed, Red, LRed, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, LRed, LRed, LRed, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, LRed, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red,
+	Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red, Red,
+}}
