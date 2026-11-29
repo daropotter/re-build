@@ -24,3 +24,19 @@ func TestFromFileMissingFile(t *testing.T) {
 		t.Fatal("expected an error for a missing file")
 	}
 }
+
+func TestDownscaleAveragesBlocks(t *testing.T) {
+	tex := NewTexture(2, 2)
+	tex.Set(0, 0, Color{R: 0, G: 0, B: 0})
+	tex.Set(1, 0, Color{R: 100, G: 100, B: 100})
+	tex.Set(0, 1, Color{R: 200, G: 200, B: 200})
+	tex.Set(1, 1, Color{R: 100, G: 100, B: 100})
+
+	half := tex.Downscale()
+	if half.W != 1 || half.H != 1 {
+		t.Fatalf("size = %dx%d, want 1x1", half.W, half.H)
+	}
+	if got := half.Get(0, 0); got != (Color{R: 100, G: 100, B: 100}) {
+		t.Fatalf("average = %v, want {100 100 100}", got)
+	}
+}
